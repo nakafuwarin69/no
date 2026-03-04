@@ -1,0 +1,74 @@
+ecs.gn8is.2xlarge
+
+
+
+sudo apt update && sudo apt upgrade -y
+sudo apt install -y git wget python3 python3-pip python3-venv
+
+
+
+useradd naka
+su naka
+git clone https://github.com/AUTOMATIC1111/stable-diffusion-webui.git
+
+
+cd stable-diffusion-webui
+
+# 如果已有 venv 目录，先删除重建
+rm -rf venv
+python3 -m venv venv
+
+# 激活
+source venv/bin/activate
+
+# 升级 pip
+#pip install --upgrade pip
+
+
+
+# 安装依赖
+pip install  setuptools==69.5.1
+pip install -r requirements.txt
+
+
+
+#vi webui.sh
+--------------
+export VENV_DIR="venv"
+export PIP_USER=false
+
+# 如果遇到权限问题，添加
+export PIP_CACHE_DIR="./pip_cache"
+mkdir -p "$PIP_CACHE_DIR"
+--------------
+
+
+
+nohup ./webui.sh -f --listen --enable-insecure-extension-access --gradio-auth naka:naka  > sd_output.log 2>&1 &
+
+允许7860端口
+
+
+https://huggingface.co/genai-archive/anything-v5/resolve/main/anything-v5.safetensors?download=true
+
+https://cas-bridge.xethub.hf.co/xet-bridge-us/676e27ee811886690637bf6c/555b8b82fab746b450b6c45b4cc236336dec04839192ee8e164fe574e97a58e2?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=cas%2F20260304%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260304T125654Z&X-Amz-Expires=3600&X-Amz-Signature=0a6b11e95040b5fdd6ab643e11d93687479a68268aeb8f4f2c79dbd4f5952bc5&X-Amz-SignedHeaders=host&X-Xet-Cas-Uid=public&response-content-disposition=attachment%3B+filename*%3DUTF-8%27%27anything-v5.safetensors%3B+filename%3D%22anything-v5.safetensors%22%3B&x-amz-checksum-mode=ENABLED&x-id=GetObject&Expires=1772632614&Policy=eyJTdGF0ZW1lbnQiOlt7IkNvbmRpdGlvbiI6eyJEYXRlTGVzc1RoYW4iOnsiQVdTOkVwb2NoVGltZSI6MTc3MjYzMjYxNH19LCJSZXNvdXJjZSI6Imh0dHBzOi8vY2FzLWJyaWRnZS54ZXRodWIuaGYuY28veGV0LWJyaWRnZS11cy82NzZlMjdlZTgxMTg4NjY5MDYzN2JmNmMvNTU1YjhiODJmYWI3NDZiNDUwYjZjNDViNGNjMjM2MzM2ZGVjMDQ4MzkxOTJlZThlMTY0ZmU1NzRlOTdhNThlMioifV19&Signature=WLKimvfL3GrTgy-s0Y7HUReWH62CWCn1w3pGINICspdVCqdCi7cNeeZd4H2fbzR9dB9DoKw7DUGGiHwL-HzyNKTgECO62pUTg4eTudM7rdWJ65I2Fhs0s21s46%7EzpnuGW0%7EZEtypcnSYgTF96Zl6WYSepNw4gpmvmoW6JCdKMnDQe04Li1m60dnyKfI7HPUqfEVM5mgzuYx8szYJDq33shRtCWWXldolMbXKLbFsLN93xVhLO5PA1b2Oo%7EbTXQCbKZZvUMWOR7lLsBwz-yy0Bij68LsFxtidwmvH9kiMLZfHeWHG8EU5A3ciPp5Mo7NAECYlaNFRm58szh7uPxubPg__&Key-Pair-Id=K2L8F4GPSG1IFC
+
+Extensions → Available → Load from
+找到 "ip-adapter-auto" 或 "SD-webui-IP-Adapter" 安装
+  - ip-adapter-plus_sd15.safetensors（通用动漫）
+      - ip-adapter-plus-face_sd15.safetensors（面部专注
+Settings → Reload UI
+
+
+
+https://repo.anaconda.com/archive/Anaconda3-2022.05-Linux-x86_64.sh
+
+eval "$(/root/anaconda3/bin/conda shell. hook)"
+conda config --set auto_activate_base false
+
+conda init
+
+
+
+conda create --name myenv python=3.10.6
+
